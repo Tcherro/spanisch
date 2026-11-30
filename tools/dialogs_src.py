@@ -174,6 +174,21 @@ scene("tiempo", "¿Qué tiempo hace?", [17],
       "Unterhalte dich mit mir übers Wetter auf Mallorca und in Deutschland (hace, Monate, Jahreszeiten).")
 
 
+scene("pescado", "En el puesto de pescado", [37, 38, 39],
+      "Du kaufst am Fischstand im Mercat de l'Olivar und erzählst vom Wochenende.",
+      [
+          ("A", "¡Buenos días! ¿Qué desea?", "Guten Morgen! Was wünschen Sie?"),
+          ("B", "Buenos días. ¿A cuánto están las gambas hoy?", "Guten Morgen. Was kosten heute die Garnelen?"),
+          ("A", "A dieciocho euros el kilo. Acaban de llegar del puerto.", "Achtzehn Euro das Kilo. Sie sind gerade aus dem Hafen gekommen."),
+          ("B", "Póngame medio kilo, por favor. Es para una paella.", "Geben Sie mir bitte ein halbes Kilo. Es ist für eine Paella."),
+          ("A", "Muy bien. ¿Desea algo más? Tenemos calamares muy frescos.", "Sehr gut. Möchten Sie noch etwas? Wir haben sehr frische Tintenfische."),
+          ("B", "No, gracias, nada más. ¿Hasta qué hora está abierto el mercado?", "Nein danke, nichts mehr. Bis wann hat der Markt geöffnet?"),
+          ("A", "Hasta las dos. Por la tarde está cerrado. ¿Qué tal el fin de semana?", "Bis zwei. Nachmittags ist geschlossen. Wie war das Wochenende?"),
+          ("B", "Muy bien. Hemos ido al casco viejo y hemos visto el mercado de Navidad.", "Sehr gut. Wir sind in die Altstadt gegangen und haben den Weihnachtsmarkt gesehen."),
+      ],
+      "Rollenspiel am Fischstand auf dem Markt: Du bist die Verkäuferin, ich kaufe ein (¿A cuánto están?, Póngame, acabar de) und erzähle im Pretérito perfecto vom Wochenende.")
+
+
 def main():
     out = Path(__file__).resolve().parent.parent / "data" / "dialogs.json"
     out.write_text(json.dumps({"scenes": D}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

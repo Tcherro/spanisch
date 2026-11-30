@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Grammatik-Themen und Übungen (Stand Lesson 35). Erzeugt data/grammar.json.
+"""Grammatik-Themen und Übungen (Stand Lesson 39). Erzeugt data/grammar.json.
 
 Übungstypen:
   mc    – Lücke mit Auswahl. opts[0] ist richtig (die App mischt).
@@ -216,7 +216,7 @@ topic("hora", "Uhrzeit", [12, 13, 16],
           od("Um wie viel Uhr fängst du an?", "¿A qué hora empiezas?"),
       ])
 
-topic("stamm", "Stammwechsel e→ie, o→ue", [15, 16, 17, 27],
+topic("stamm", "Stammwechsel e→ie, o→ue", [15, 16, 17, 27, 37, 39],
       "<p>In allen Formen außer nosotros/vosotros ändert sich der Stamm:</p>"
       "<p><b>e→ie</b>: empezar → emp<b>ie</b>zo, querer → qu<b>ie</b>ro, cerrar → c<b>ie</b>rra, preferir → pref<b>ie</b>ro</p>"
       "<p><b>o→ue</b>: poder → p<b>ue</b>do, almorzar → alm<b>ue</b>rzo, volver → v<b>ue</b>lvo, volar → v<b>ue</b>lo</p>"
@@ -233,6 +233,11 @@ topic("stamm", "Stammwechsel e→ie, o→ue", [15, 16, 17, 27],
           mc("No ___ ir al cine esta tarde.", "Ich kann heute Nachmittag nicht ins Kino.", ["puedo", "podo", "puede", "podemos"]),
           mc("Nosotros ___ a las dos.", "Wir essen um zwei zu Mittag.", ["almorzamos", "almuerzamos", "almuerzan", "almorzo"]),
           od("Wir kommen am 10. Mai aus Deutschland nach Mallorca zurück.", "Volvemos de Alemania a Mallorca el día diez de mayo."),
+          ty("No me ___ (acordarse) de su nombre.", "Ich erinnere mich nicht an seinen Namen.", ["acuerdo"], "acordarse: o → ue, reflexiv."),
+          ty("¿Te ___ (acordarse) de la reunión de mañana?", "Denkst du an das Meeting morgen?", ["acuerdas"]),
+          ty("Los niños ___ (volver) del colegio a las cinco.", "Die Kinder kommen um fünf von der Schule zurück.", ["vuelven"]),
+          ty("Me ___ (reírse) mucho en clase.", "Ich lache viel im Unterricht.", ["río", "rio"], "reírse: e → i, mit Akzent: me río, te ríes, se ríe."),
+          od("Wir erinnern uns gut an den Urlaub.", "Nos acordamos bien de las vacaciones."),
       ])
 
 topic("yo", "Unregelmäßige ich-Formen", [15, 16, 27],
@@ -318,7 +323,7 @@ topic("saber", "saber oder poder", [27],
           ty("poder – ellos ___", "sie können", ["pueden"]),
       ])
 
-topic("compras", "Einkaufen: ¿Cuánto cuesta?", [20, 21, 26],
+topic("compras", "Einkaufen: ¿Cuánto cuesta?", [20, 21, 26, 38, 39],
       "<p><b>¿Cuánto cuesta</b> + Singular? · <b>¿Cuánto cuestan</b> + Plural? · <b>¿Cuánto es (todo)?</b> · <b>¿Me cobra / me cobras?</b></p>"
       "<p>Bestellen: <b>Quisiera</b> + Sache/Verb, <b>Póngame</b> ..., ¿Algo más? – No, nada más, gracias.</p>",
       [
@@ -329,6 +334,14 @@ topic("compras", "Einkaufen: ¿Cuánto cuesta?", [20, 21, 26],
           mc("¿Me ___, por favor?", "Kann ich bitte zahlen? (Kassieren Sie?)", ["cobra", "paga", "cuesta", "da"]),
           od("Wie viel macht alles?", "¿Cuánto es todo?"),
           od("Ein Kilo Tomaten, bitte.", "Un kilo de tomates, por favor."),
+          ty("¿A cuánto ___ las gambas?", "Was kosten die Garnelen (pro Kilo)?", ["están"], "Marktpreise: ¿A cuánto está/están? – estar richtet sich nach der Ware."),
+          ty("___ medio kilo de gambas, por favor.", "Geben Sie mir bitte ein halbes Kilo Garnelen.", ["Póngame", "Pongame"], "poner im Imperativ (usted) + me: Póngame."),
+          ty("Las gambas ___ de llegar de la costa.", "Die Garnelen sind gerade von der Küste gekommen.", ["acaban"], "acabar de + Infinitiv = gerade etwas getan haben."),
+          ty("La tienda está ___ hasta las ocho.", "Das Geschäft ist bis acht Uhr geöffnet.", ["abierta"], "abierto/abierta richtet sich nach la tienda."),
+          ty("Los bancos ___ (cerrar) a las dos.", "Die Banken schließen um zwei.", ["cierran"], "cerrar: e → ie."),
+          od("Ich habe gerade eingekauft.", "Acabo de hacer la compra."),
+          od("Nehmen wir einen Einkaufswagen?", "¿Cogemos un carrito?"),
+          od("Viele Geschäfte schließen mittags.", "Muchas tiendas cierran a mediodía."),
       ])
 
 topic("tiempo", "Wetter mit hacer", [17],
@@ -373,7 +386,7 @@ topic("conect", "Konnektoren (Satzverbinder)", [28],
       ])
 
 
-topic("perfecto", "Pretérito perfecto (he hablado)", [32, 33, 34, 35, 36],
+topic("perfecto", "Pretérito perfecto (he hablado)", [32, 33, 34, 35, 36, 37],
       "<p>Bildung: <b>haber</b> im Präsens + <b>Partizip</b>: he, has, ha, hemos, habéis, han + habl<b>ado</b> / com<b>ido</b> / viv<b>ido</b>.</p>"
       "<p>Verwendung: Abgeschlossenes in einem noch nicht beendeten Zeitraum (<i>hoy, esta mañana, esta semana, este año</i>) und Erfahrungen ohne festen Zeitpunkt "
       "(<i>ya, todavía no, alguna vez, nunca, muchas veces</i>).</p>"
@@ -422,6 +435,16 @@ topic("perfecto", "Pretérito perfecto (he hablado)", [32, 33, 34, 35, 36],
           mc("¿Ya ___ ayudado a tu hermano con la mudanza?", "Hast du deinem Bruder schon beim Umzug geholfen?", ["has", "ha", "he", "eres"]),
           ty("volver (yo) → Perfekt", "ich bin zurückgekehrt", ["he vuelto"], "volver → vuelto (unregelmäßig)."),
           od("Ich bin über Frankfurt zurückgeflogen.", "He vuelto por Fráncfort."),
+          ty("¿Qué ___ (tú – hacer) este fin de semana?", "Was hast du dieses Wochenende gemacht?", ["has hecho"], "hacer → hecho (unregelmäßig)."),
+          ty("Este fin de semana ___ (yo – ir) al cine con mis amigos.", "Dieses Wochenende bin ich mit meinen Freunden ins Kino gegangen.", ["he ido"]),
+          ty("¿Qué película ___ (vosotros – ver)?", "Welchen Film habt ihr gesehen?", ["habéis visto", "habeis visto"], "ver → visto."),
+          ty("El domingo ___ (yo – levantarse) tarde.", "Am Sonntag bin ich spät aufgestanden.", ["me he levantado"], "Reflexivpronomen vor haber."),
+          ty("Esta mañana ___ (nosotras – encontrar) a nuestros primos.", "Heute Morgen haben wir unsere Cousins getroffen.", ["hemos encontrado"]),
+          ty("Hoy ___ (yo – quedarse) en casa porque estaba cansado.", "Heute bin ich zu Hause geblieben, weil ich müde war.", ["me he quedado"]),
+          od("Dieses Wochenende habe ich einen Ausflug nach Palma gemacht.", "Este fin de semana he hecho una excursión a Palma."),
+          od("Wir sind zu Fuß durch die Altstadt gegangen.", "Hemos ido a pie por el casco viejo."),
+          od("Wir haben zwei Stunden in der Sonne gelegen.", "Hemos tomado el sol dos horas."),
+          od("Heute habe ich einen Spaziergang durch den Park gemacht.", "Hoy he dado un paseo por el parque."),
       ])
 
 
