@@ -296,7 +296,7 @@ function renderHome() {
   view().innerHTML = `
     <section class="marquee">
       <div class="greet">${greet}</div>
-      <div class="title">Español</div>
+      <div class="title">Isañol - Olé!</div>
       <div class="tag">Lektion ${D.maxLesson} · ${fmtN(D.sentences.length)} Alltagssätze · ${fmtN(D.vocab.length)} Vokabeln</div>
     </section>
     <div class="leds">

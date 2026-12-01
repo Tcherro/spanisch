@@ -1,4 +1,4 @@
-# Español
+# Isañol - Olé!
 
 Persönliche Spanisch-Übungsapp (PWA, läuft offline auf dem iPhone).
 
