@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Grammatik-Themen und Übungen (Stand Lesson 39). Erzeugt data/grammar.json.
+"""Grammatik-Themen und Übungen (Stand Lesson 41). Erzeugt data/grammar.json.
 
 Übungstypen:
   mc    – Lücke mit Auswahl. opts[0] ist richtig (die App mischt).
@@ -445,6 +445,38 @@ topic("perfecto", "Pretérito perfecto (he hablado)", [32, 33, 34, 35, 36, 37],
           od("Wir sind zu Fuß durch die Altstadt gegangen.", "Hemos ido a pie por el casco viejo."),
           od("Wir haben zwei Stunden in der Sonne gelegen.", "Hemos tomado el sol dos horas."),
           od("Heute habe ich einen Spaziergang durch den Park gemacht.", "Hoy he dado un paseo por el parque."),
+      ])
+
+
+topic("dativ", "Dativ: me, te, le, nos, os, les", [41],
+      "<p>Das <b>indirekte Objekt</b> (Dativ: <i>wem?</i>) steht als Pronomen <b>vor dem konjugierten Verb</b>:</p>"
+      "<p><b>me</b> (mir), <b>te</b> (dir), <b>le</b> (ihm/ihr/Ihnen), <b>nos</b> (uns), <b>os</b> (euch), <b>les</b> (ihnen/Ihnen).</p>"
+      "<p><b>Me</b> da un libro. · <b>Le</b> escribo un correo a mi madre. · <b>Nos</b> traen la comida.</p>"
+      "<p>Beim Infinitiv hängt es hinten dran: <b>Quiero darle</b> un regalo (oder: <b>Le</b> quiero dar un regalo).</p>"
+      "<p>Auch <b>gustar</b> und <b>parecer</b> arbeiten mit dem Dativ: <b>me gusta</b> beber cerveza, <b>me gustan</b> los zapatos rojos (Plural!), <b>¿te parece</b> bien?, <b>no nos gusta</b>. Mit <b>a mí, a ti, a él …</b> kann man betonen oder klären, wer gemeint ist (<i>¿A quién?</i>).</p>",
+      [
+          mc("Ana ___ da un regalo.", "Ana gibt mir ein Geschenk.", ["me", "te", "le", "nos"]),
+          mc("Carlos ___ escribe a su madre.", "Carlos schreibt seiner Mutter.", ["le", "les", "me", "os"], "su madre = eine Person → le."),
+          mc("Nosotros ___ compramos flores a nuestras abuelas.", "Wir kaufen unseren Großmüttern Blumen.", ["les", "le", "nos", "os"], "mehrere Personen → les."),
+          mc("Mi padre ___ trae el desayuno a nosotros.", "Mein Vater bringt uns das Frühstück.", ["nos", "os", "les", "me"]),
+          mc("¿___ parece bien el plan, chicos?", "Findet ihr den Plan gut, Jungs?", ["Os", "Les", "Nos", "Te"], "vosotros → os."),
+          mc("Me ___ los zapatos rojos.", "Mir gefallen die roten Schuhe.", ["gustan", "gusta", "gusto", "gustas"], "gustar richtet sich nach dem, was gefällt (Plural)."),
+          mc("No nos ___ la cerveza.", "Uns gefällt das Bier nicht.", ["gusta", "gustan", "gustamos", "gusto"]),
+          mc("¿A quién ___ das el libro? – A María.", "Wem gibst du das Buch? – Maria.", ["le", "les", "te", "lo"]),
+          mc("Quiero ___ un regalo a mi madre.", "Ich möchte meiner Mutter ein Geschenk geben.", ["darle", "darlo", "dale", "le dar"], "Am Infinitiv hängt das Pronomen hinten dran."),
+          mc("A ellos ___ gusta bailar.", "Ihnen gefällt es zu tanzen.", ["les", "le", "los", "se"]),
+          mc("¿Qué ___ parece la idea a ti?", "Wie findest du die Idee?", ["te", "me", "le", "os"]),
+          ty("A mi hermana ___ escribo una carta.", "Ich schreibe meiner Schwester einen Brief.", ["le"]),
+          ty("Yo ___ doy los libros a ellos.", "Ich gebe ihnen die Bücher.", ["les"]),
+          ty("Isa ___ explica la gramática a nosotros.", "Isa erklärt uns die Grammatik.", ["nos"]),
+          ty("Sí, ___ ha gustado mucho la película.", "Ja, mir hat der Film sehr gefallen.", ["me"], "Dativ vor haber: me ha gustado."),
+          ty("(a mí) ___ gusta beber cerveza.", "Ich trinke gern Bier.", ["me"]),
+          ty("Ich trinke gern Bier.", "gustar + beber cerveza", ["me gusta beber cerveza"]),
+          ty("Uns gefällt das nicht.", "gustar + no", ["no nos gusta"]),
+          od("Mir gefallen die roten Schuhe.", "Me gustan los zapatos rojos."),
+          od("Uns gefällt das Bier nicht.", "No nos gusta la cerveza."),
+          od("Ich schreibe ihm eine E-Mail.", "Le escribo un correo."),
+          od("Wir bringen euch das Essen.", "Os traemos la comida."),
       ])
 
 
