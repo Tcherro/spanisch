@@ -123,7 +123,9 @@ function grade(k, ok, partial = false) {
     c.r++;
     c.b = first && !partial ? 3 : Math.min(c.b + (partial ? 0 : 1), 6);
     if (partial) c.b = Math.max(1, c.b);
-    c.due = NOW() + IV[c.b] * DAY - 3600e3;
+    // häufig falsch beantwortete Karten kommen bewusst früher wieder (höchstens Stufe 2 = 2 Tage, solange die Fehlerquote hoch ist)
+    const lvl = isTrouble(c) ? Math.min(c.b, 2) : c.b;
+    c.due = NOW() + IV[lvl] * DAY - 3600e3;
   } else {
     c.w++; c.b = 0; c.due = NOW() + 60e3;
   }
@@ -131,6 +133,7 @@ function grade(k, ok, partial = false) {
   day.n++; if (ok) day.ok++;
   save();
 }
+const isTrouble = c => !!c && c.w >= 2 && c.w * 2 >= c.r;
 const weakness = c => c ? (c.w + 1) / (c.r + 1) : 0;
 
 /* ---------- Antworten prüfen ---------- */
@@ -368,15 +371,16 @@ function updateHud() {
 function chooseKind() {
   if (SES.topic) return 'grammar';
   const r = Math.random();
-  if (SES.focus === 'vocab' || SES.focus === 'sent') return r < 0.5 ? 'sent' : 'vocab';
+  if (SES.focus === 'vocab' || SES.focus === 'sent') return r < 0.65 ? 'vocab' : 'sent';
   if (SES.focus === 'grammar') return 'grammar';
-  return r < 0.4 ? 'vocab' : r < 0.7 ? 'sent' : 'grammar';
+  // Mix: Schwerpunkt Vokabeln, dazu ganze Sätze und Grammatik
+  return r < 0.55 ? 'vocab' : r < 0.8 ? 'sent' : 'grammar';
 }
 
 function nextItem() {
   if (timeUp()) return finish();
   // falsch beantwortete Karten kommen nach 3 anderen wieder
-  const rq = SES.requeue.findIndex(r => SES.done - r.at >= 3);
+  const rq = SES.requeue.findIndex(r => SES.done - r.at >= 4);
   if (rq >= 0) { const r = SES.requeue.splice(rq, 1)[0]; return r.kind === 'vocab' ? showVocab(r.v, r.dir) : r.kind === 'grammar' ? showGrammar(r.it) : r.kind === 'sent' ? showSentence(r.s) : showShadow(r.sc, r.i); }
   let kind = chooseKind();
   const order = { sent: ['sent', 'vocab', 'grammar'], vocab: ['vocab', 'sent', 'grammar'], grammar: ['grammar', 'sent', 'vocab'], shadow: ['shadow', 'sent', 'vocab'] }[kind];
@@ -393,61 +397,79 @@ function pickSentence() {
   let pool = D.sentences.filter(x => !SES.recent.includes(x.id));
   if (SES.scope === 'new') pool = pool.filter(isNew);
   if (!pool.length) return null;
-  const due = pool.filter(x => { const c = card('s:' + x.id); return c && c.due <= NOW(); });
-  if (due.length) { due.sort((a, b) => weakness(card('s:' + b.id)) - weakness(card('s:' + a.id))); return pick(due.slice(0, 5)); }
-  SES.newSent = SES.newSent || 0;
-  if (SES.newSent >= Math.max(6, Math.round((SES.minutes || 15) * 1.2))) return null;
-  const fresh = pool.filter(x => !card('s:' + x.id));
-  if (!fresh.length) return null;
-  SES.newSent++;
-  const nw = fresh.filter(isNew);
-  return pick(nw.length ? nw : fresh.slice(0, 40));
+  const s = balancedPick(pool.map(x => ({ x, key: 's:' + x.id, group: 't:' + x.t })), 'sent');
+  return s ? s.x : null;
+}
+
+/* Gleichverteilte Auswahl:
+   1. Fehlerkarten (oft falsch) haben Vorrang, aber nie mehr als jede dritte Aufgabe.
+   2. Sonst die Gruppe (Lektion bzw. Thema), die in dieser Runde am seltensten dran war und insgesamt am wenigsten abgedeckt ist.
+   3. Innerhalb der Gruppe: fällige Karten vor neuen; neue nur bis zum Limit der Runde. */
+function balancedPick(cands, kind) {
+  SES.grp = SES.grp || {}; SES.trouble = SES.trouble || 0;
+  const now = NOW();
+  // in dieser Runde schon gezeigte Karten kommen nur über die Wiederholungsschlange zurück
+  const info = cands.map(o => { const c = card(o.key); const touched = c && (c.t || 0) >= SES.start; return { ...o, c, due: c && !touched && c.due <= now, fresh: !c, trouble: !touched && isTrouble(c) }; });
+  // 1) Fehlerkarten
+  if (SES.trouble * 3 <= SES.done) {
+    const tr = info.filter(o => o.trouble);
+    if (tr.length && Math.random() < 0.6) {
+      tr.sort((a, b) => weakness(b.c) - weakness(a.c));
+      SES.trouble++; return mark(pick(tr.slice(0, 8)));
+    }
+  }
+  // 2) Gruppen bewerten
+  const lim = Math.max(6, Math.round((SES.minutes || 15) * 1.2));
+  const newLeft = kind === 'sent' ? (SES.newSent || 0) < lim : kind === 'grammar' ? (SES.newGram || 0) < lim : SES.newUsed < SES.newMax;
+  const groups = {};
+  for (const o of info) {
+    if (!(o.due || (o.fresh && newLeft))) continue;
+    (groups[o.group] = groups[o.group] || { due: [], fresh: [], n: 0, seen: 0 });
+  }
+  for (const o of info) { const g = groups[o.group]; if (!g) continue; g.n++; if (o.c) g.seen++; if (o.due) g.due.push(o); else if (o.fresh) g.fresh.push(o); }
+  const keys = Object.keys(groups).filter(k => groups[k].due.length || (newLeft && groups[k].fresh.length));
+  if (!keys.length) return null;
+  const score = k => (SES.grp[k] || 0) * 3 + groups[k].seen / groups[k].n + Math.random() * 0.8 - Math.min(groups[k].due.length, 10) * 0.05;
+  keys.sort((a, b) => score(a) - score(b));
+  const g = groups[keys[0]];
+  let o;
+  if (g.due.length && (!g.fresh.length || !newLeft || Math.random() < 0.7)) {
+    g.due.sort((a, b) => (weakness(b.c) - weakness(a.c)) || (a.c.due - b.c.due));
+    o = pick(g.due.slice(0, 3));
+  } else {
+    const nw = g.fresh.filter(x => isNew(x.v || x.x || {}));
+    o = pick(nw.length && Math.random() < 0.5 ? nw : g.fresh);
+    if (kind === 'sent') SES.newSent = (SES.newSent || 0) + 1; else if (kind === 'grammar') SES.newGram = (SES.newGram || 0) + 1; else SES.newUsed++;
+  }
+  return mark(o);
+  function mark(o) { SES.grp[o.group] = (SES.grp[o.group] || 0) + 1; return o; }
 }
 
 function pickVocab() {
   const pool = D.vocab.filter(v => inScope(v, SES.scope) && !SES.recent.includes(v.id));
   const dirPref = S.settings.dir;
-  const dirs = dirPref === 'mix' ? ['de', 'es'] : [dirPref];
-  // 1) fällig, nach Fehlerquote gewichtet
-  const due = [];
-  for (const v of pool) for (const d of dirs) { const c = card(`v:${v.id}:${d}`); if (c && c.due <= NOW()) due.push({ v, dir: d, s: weakness(c) * 2 + (NOW() - c.due) / DAY }); }
-  if (due.length) { due.sort((a, b) => b.s - a.s); return pick(due.slice(0, 6)); }
-  // 2) neue Karten: erst "Neu diese Woche", dann jüngere Lektionen bevorzugt
-  if (SES.newUsed >= SES.newMax) return null;
-  const fresh = pool.filter(v => !card(`v:${v.id}:de`) && !card(`v:${v.id}:es`));
-  if (!fresh.length) {
-    const half = pool.map(v => ({ v, dir: dirs.find(d => !card(`v:${v.id}:${d}`)) })).filter(x => x.dir);
-    if (half.length) { SES.newUsed++; return pick(half.slice(0, 20)); }
-    return null;
+  const cands = [];
+  for (const v of pool) {
+    const long = v.es.split(' ').length > 3;
+    const dirs = dirPref === 'mix' ? (long ? ['de'] : ['de', 'es']) : [dirPref];
+    // beide Richtungen zählen als eine Vokabel; neue Karten starten in einer zufälligen Richtung
+    const seen = dirs.filter(d => card(`v:${v.id}:${d}`));
+    const use = seen.length ? seen : [pick(dirs)];
+    for (const d of use) cands.push({ v, dir: d, key: `v:${v.id}:${d}`, group: 'L' + (v.l || 0) });
   }
-  const nw = fresh.filter(isNew);
-  let v;
-  if (nw.length) v = pick(nw);
-  else {
-    const w = fresh.map(v => ({ v, w: 1 + (v.l || 0) / 4 + Math.random() * 3 })).sort((a, b) => b.w - a.w);
-    v = pick(w.slice(0, 15)).v;
-  }
-  SES.newUsed++;
-  return { v, dir: dirPref === 'mix' ? (v.es.split(' ').length > 3 ? 'de' : pick(['de', 'es'])) : dirPref };
+  const o = balancedPick(cands, 'vocab');
+  return o ? { v: o.v, dir: o.dir } : null;
 }
 
 function pickGrammar() {
   let topics = D.grammar;
   if (SES.topic) topics = topics.filter(t => t.id === SES.topic);
-  else if (SES.scope !== 'all') topics = topics.filter(t => t.lessons.some(l => l >= D.maxLesson - 3)) || topics;
+  else if (SES.scope !== 'all') { const r = topics.filter(t => t.lessons.some(l => l >= D.maxLesson - 3)); if (r.length) topics = r; }
   if (!topics.length) topics = D.grammar;
-  const items = topics.flatMap(t => t.items).filter(it => !SES.recent.includes(it.id));
-  const due = items.filter(it => { const c = card('g:' + it.id); return c && c.due <= NOW(); });
-  if (due.length) return due.sort((a, b) => weakness(card('g:' + b.id)) - weakness(card('g:' + a.id)))[Math.floor(Math.random() * Math.min(4, due.length))];
-  const fresh = items.filter(it => !card('g:' + it.id));
-  if (fresh.length) {
-    // Themen mit schlechter Quote zuerst
-    const acc = t => { const cs = t.items.map(i => card('g:' + i.id)).filter(Boolean); const r = cs.reduce((a, c) => a + c.r, 0), w = cs.reduce((a, c) => a + c.w, 0); return (r + 1) / (r + w + 2); };
-    const ranked = topics.filter(t => t.items.some(i => !card('g:' + i.id))).sort((a, b) => acc(a) - acc(b) + (Math.random() - .5) * .3);
-    const t = ranked[0]; const f = t.items.filter(i => !card('g:' + i.id) && !SES.recent.includes(i.id));
-    return f.length ? pick(f) : pick(fresh);
-  }
-  if (SES.topic) return pick(items.length ? items : topics[0].items);
+  const cands = topics.flatMap(t => t.items.filter(it => !SES.recent.includes(it.id)).map(it => ({ it, key: 'g:' + it.id, group: 'g:' + t.id })));
+  const o = balancedPick(cands, 'grammar');
+  if (o) return o.it;
+  if (SES.topic) { const items = topics.flatMap(t => t.items); return pick(items); }
   return null;
 }
 
@@ -472,7 +494,10 @@ function afterAnswer(ok, requeueObj, partial = false) {
     else beep('ok');
   } else {
     SES.streak = 0; SES.streakLvl = 0; SES.last = 0; beep('bad');
-    SES.requeue.push({ ...requeueObj, at: SES.done }); SES.wrongs.push(requeueObj);
+    const rid = (requeueObj.v && requeueObj.v.id) || (requeueObj.it && requeueObj.it.id) || (requeueObj.s && requeueObj.s.id) || '';
+    SES.rqn = SES.rqn || {}; SES.rqn[rid] = (SES.rqn[rid] || 0) + 1;
+    if (SES.rqn[rid] <= 1) SES.requeue.push({ ...requeueObj, at: SES.done }); // eine Wiederholung pro Runde, danach am nächsten Tag
+    SES.wrongs.push(requeueObj);
   }
   updateHud();
 }
