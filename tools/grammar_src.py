@@ -480,6 +480,30 @@ topic("dativ", "Dativ: me, te, le, nos, os, les", [41],
       ])
 
 
+topic("gustar", "gustar & Co.: encantar, doler, interesar, parecer", [41, 42],
+      "<p>Bei <b>gustar</b> ist das, was gefällt, das Subjekt. Die Person steht im Dativ davor: <b>me, te, le, nos, os, les</b>.</p>"
+      "<p>Singular oder Infinitiv → <b>gusta</b>: <i>Me gusta el fútbol. Me gusta nadar.</i> · Plural → <b>gustan</b>: <i>Me gustan los libros.</i></p>"
+      "<p>Betonen oder klären mit <b>a mí, a ti, a él/ella/usted, a nosotros, a vosotros, a ellos</b>: <i>A Manuel no le gusta ir a la playa.</i> Verneint: <b>no</b> steht vor dem Pronomen.</p>"
+      "<p>Genauso funktionieren <b>encantar</b> (sehr gefallen), <b>doler</b> (wehtun: <i>me duele la cabeza, me duelen los pies</i>), <b>interesar</b>, <b>importar</b> (<i>no me importa</i> = es macht mir nichts aus) und <b>parecer</b> (<i>me parece interesante</i>).</p>"
+      "<p>Achtung: <b>parecerse a</b> (jemandem ähneln) ist reflexiv: <i>Mi hijo <b>se parece a</b> mí.</i> · <i>¿Te gusto? – Me gustas.</i> = Gefalle ich dir? – Du gefällst mir.</p>",
+      [
+          ty("A mí no ___ ___ los yogures.", "Ich mag keinen Joghurt.", ["me gustan"], "los yogures = Plural."),
+          ty("A Manuel no ___ ___ ir a la playa.", "Manuel geht nicht gern an den Strand.", ["le gusta"], "Infinitiv → immer gusta."),
+          ty("A nuestros abuelos ___ ___ los puzles.", "Unsere Großeltern mögen Puzzles.", ["les gustan"]),
+          ty("A ti y a mí ___ ___ la primavera.", "Dir und mir gefällt der Frühling.", ["nos gusta"], "ti y mí = wir → nos."),
+          ty("A vosotros ___ ___ el chocolate.", "Ihr mögt Schokolade.", ["os gusta"]),
+          ty("A mi hijo ___ ___ (doler) los oídos.", "Meinem Sohn tun die Ohren weh.", ["le duelen"], "doler: o→ue, Plural wegen los oídos."),
+          ty("A los niños ___ ___ (encantar) los juguetes.", "Die Kinder lieben die Spielsachen.", ["les encantan"]),
+          ty("¿Qué ___ ___ (parecer) la película? – Me ha gustado mucho.", "Wie findest du den Film? – Er hat mir sehr gefallen.", ["te parece"]),
+          ty("Mi hija ___ ___ mucho a su madre.", "Meine Tochter sieht ihrer Mutter sehr ähnlich.", ["se parece"], "parecerse a: reflexiv."),
+          od("Ich habe Kopfschmerzen.", "Me duele la cabeza."),
+          od("Es macht mir nichts aus zu warten.", "No me importa esperar."),
+          od("Uns interessieren historische Filme.", "Nos interesan las películas históricas."),
+          od("Was machst du gern in deiner Freizeit?", "¿Qué te gusta hacer en tu tiempo libre?"),
+          od("Gefalle ich dir? – Ja, du gefällst mir sehr.", "¿Te gusto? – Sí, me gustas mucho."),
+      ])
+
+
 def main():
     out = Path(__file__).resolve().parent.parent / "data" / "grammar.json"
     import sys
