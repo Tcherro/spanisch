@@ -501,6 +501,49 @@ topic("gustar", "gustar & Co.: encantar, doler, interesar, parecer", [41, 42],
           od("Uns interessieren historische Filme.", "Nos interesan las películas históricas."),
           od("Was machst du gern in deiner Freizeit?", "¿Qué te gusta hacer en tu tiempo libre?"),
           od("Gefalle ich dir? – Ja, du gefällst mir sehr.", "¿Te gusto? – Sí, me gustas mucho."),
+          ty("No ___ ___ ir al cine.", "Wir gehen nicht gern ins Kino.", ["nos gusta"], "Wortstellung: no + nos + gusta (nicht: nos no gusta)."),
+          ty("A mis hijos ___ ___ levantarse tarde.", "Meine Kinder stehen gern spät auf.", ["les gusta"], "Infinitiv → gusta; levantarse bleibt im Infinitiv."),
+          ty("A mis hijos ___ ___ las películas de dibujos.", "Meine Kinder mögen Zeichentrickfilme.", ["les gustan"], "las películas = Plural → gustan."),
+          od("Ich stehe gern spät auf.", "Me gusta levantarme tarde.", "Nach gustar folgt der Infinitiv, das Reflexivpronomen hängt am Infinitiv."),
+          od("Ich fliege lieber.", "Me gusta más ir en avión.", "ir en avión, nicht al avión."),
+      ])
+
+topic("desde", "Seit: desde / desde hace", [43],
+      "<p><b>desde</b> + Zeitpunkt (Datum, Monat, Jahr, Uhrzeit): <i>Estudio español <b>desde</b> enero de 2026.</i> · <i>Vivo en Mallorca desde 2025.</i></p>"
+      "<p><b>desde hace</b> + Zeitraum (Dauer): <i>Estudio español <b>desde hace</b> once meses.</i> · <i>Trabajo aquí desde hace dos años.</i></p>"
+      "<p>Das Verb steht im <b>Präsens</b>, weil es noch andauert (deutsch auch: ich lerne seit …). Frage: <i>¿Desde cuándo …?</i> (seit wann) · <i>¿Cuánto tiempo hace que …?</i></p>",
+      [
+          ty("Vivimos en Palma ___ 2025.", "Wir wohnen seit 2025 in Palma.", ["desde"], "2025 = Zeitpunkt."),
+          ty("Vivimos en Palma ___ ___ un año.", "Wir wohnen seit einem Jahr in Palma.", ["desde hace"], "un año = Zeitraum."),
+          ty("Estudio español ___ enero.", "Ich lerne seit Januar Spanisch.", ["desde"]),
+          ty("La niña está enferma ___ ___ tres días.", "Das Mädchen ist seit drei Tagen krank.", ["desde hace"]),
+          ty("Te espero ___ las diez.", "Ich warte seit zehn Uhr auf dich.", ["desde"]),
+          ty("No veo a mis padres ___ ___ dos meses.", "Ich sehe meine Eltern seit zwei Monaten nicht.", ["desde hace"]),
+          ty("¿___ ___ estudias español?", "Seit wann lernst du Spanisch?", ["desde cuándo", "desde cuando"]),
+          od("Ich lerne seit elf Monaten Spanisch.", "Estudio español desde hace once meses."),
+          od("Die Kinder gehen seit September in diese Schule.", "Los niños van a este colegio desde septiembre."),
+          od("Ich arbeite seit zwei Wochen mit Isa.", "Trabajo con Isa desde hace dos semanas."),
+      ])
+
+topic("quedar", "quedar, quedarse, quedar con & acabar de", [44],
+      "<p><b>quedar</b> = übrig sein: <i>No <b>quedan</b> cervezas.</i> (kein Bier mehr da) · <i>¿Queda pan?</i></p>"
+      "<p><b>quedarse</b> = bleiben: <i>Hoy <b>nos quedamos</b> en casa.</i></p>"
+      "<p><b>quedar con</b> alguien = sich verabreden: <i><b>He quedado con</b> Isa a las once.</i> · <i>¿A qué hora <b>hemos quedado</b>?</i></p>"
+      "<p><b>acabar de</b> + Infinitiv = gerade etwas getan haben: <i><b>Acabo de</b> comer.</i> (Ich habe gerade gegessen.)</p>"
+      "<p>Dank mit <b>por</b>: <i>Gracias por el regalo / por venir.</i> · Gerade Vergangenes im Perfekt: <i>Perdona, no te <b>he entendido</b>.</i></p>",
+      [
+          ty("No ___ leche en la nevera.", "Es ist keine Milch mehr im Kühlschrank.", ["queda"], "quedar = übrig sein; leche = Singular."),
+          ty("No ___ cervezas.", "Es ist kein Bier mehr da.", ["quedan"], "cervezas = Plural."),
+          ty("Hoy llueve, ___ ___ en casa.", "Heute regnet es, wir bleiben zu Hause.", ["nos quedamos"]),
+          ty("Esta tarde he ___ con Isa.", "Heute Nachmittag bin ich mit Isa verabredet.", ["quedado"]),
+          ty("¿A qué hora ___ ___?", "Um wie viel Uhr sind wir verabredet?", ["hemos quedado"]),
+          ty("___ ___ comer, no tengo hambre.", "Ich habe gerade gegessen, ich habe keinen Hunger.", ["acabo de"]),
+          ty("Los niños ___ ___ llegar del colegio.", "Die Kinder sind gerade aus der Schule gekommen.", ["acaban de"]),
+          ty("Gracias ___ venir.", "Danke, dass du gekommen bist.", ["por"]),
+          ty("Perdona, no te he ___.", "Entschuldige, ich habe dich nicht verstanden.", ["entendido"]),
+          od("Ich rufe Sie in zehn Minuten noch einmal an.", "Le llamo otra vez en diez minutos."),
+          od("Ich bleibe heute Abend zu Hause.", "Esta noche me quedo en casa."),
+          od("Der Handwerker ist gerade gegangen.", "El técnico acaba de irse."),
       ])
 
 
