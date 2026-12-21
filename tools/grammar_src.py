@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Grammatik-Themen und Übungen (Stand Lesson 41). Erzeugt data/grammar.json.
+"""Grammatik-Themen und Übungen (Stand Lesson 45). Erzeugt data/grammar.json.
 
 Übungstypen:
   mc    – Lücke mit Auswahl. opts[0] ist richtig (die App mischt).
@@ -508,7 +508,7 @@ topic("gustar", "gustar & Co.: encantar, doler, interesar, parecer", [41, 42],
           od("Ich fliege lieber.", "Me gusta más ir en avión.", "ir en avión, nicht al avión."),
       ])
 
-topic("desde", "Seit: desde / desde hace", [43],
+topic("desde", "Seit: desde / desde hace", [43, 45],
       "<p><b>desde</b> + Zeitpunkt (Datum, Monat, Jahr, Uhrzeit): <i>Estudio español <b>desde</b> enero de 2026.</i> · <i>Vivo en Mallorca desde 2025.</i></p>"
       "<p><b>desde hace</b> + Zeitraum (Dauer): <i>Estudio español <b>desde hace</b> once meses.</i> · <i>Trabajo aquí desde hace dos años.</i></p>"
       "<p>Das Verb steht im <b>Präsens</b>, weil es noch andauert (deutsch auch: ich lerne seit …). Frage: <i>¿Desde cuándo …?</i> (seit wann) · <i>¿Cuánto tiempo hace que …?</i></p>",
@@ -523,6 +523,9 @@ topic("desde", "Seit: desde / desde hace", [43],
           od("Ich lerne seit elf Monaten Spanisch.", "Estudio español desde hace once meses."),
           od("Die Kinder gehen seit September in diese Schule.", "Los niños van a este colegio desde septiembre."),
           od("Ich arbeite seit zwei Wochen mit Isa.", "Trabajo con Isa desde hace dos semanas."),
+          ty("Mi cuñado vive en Palma ___ ___ cinco años.", "Mein Schwager wohnt seit fünf Jahren in Palma.", ["desde hace"], "cinco años = Zeitraum."),
+          ty("No como turrón ___ la Navidad pasada.", "Ich habe seit letztem Weihnachten keinen Turrón gegessen.", ["desde"], "la Navidad pasada = Zeitpunkt."),
+          od("Mir tut seit gestern der Kopf weh.", "Me duele la cabeza desde ayer."),
       ])
 
 topic("quedar", "quedar, quedarse, quedar con & acabar de", [44],
@@ -544,6 +547,25 @@ topic("quedar", "quedar, quedarse, quedar con & acabar de", [44],
           od("Ich rufe Sie in zehn Minuten noch einmal an.", "Le llamo otra vez en diez minutos."),
           od("Ich bleibe heute Abend zu Hause.", "Esta noche me quedo en casa."),
           od("Der Handwerker ist gerade gegangen.", "El técnico acaba de irse."),
+      ])
+
+
+topic("fiestas", "Feste & Bräuche: se celebra, es típico, Datum", [45],
+      "<p>Unpersönlich mit <b>se</b> (man / wird): <i>El 24 de diciembre <b>se celebra</b> la Nochebuena.</i> · Plural: <i>En Navidad <b>se cantan</b> villancicos.</i></p>"
+      "<p><b>es típico / es costumbre</b> + <b>Infinitiv</b>: <i>Es típico hacer bromas. · Es costumbre comer las doce uvas.</i></p>"
+      "<p>Datum: <b>el</b> + Zahl + <b>de</b> + Monat: <i>el 31 de diciembre</i> (am 31. Dezember, ohne en). Bei Festen steht <b>en</b>: <i>en Navidad, en Nochebuena, en Nochevieja</i>.</p>"
+      "<p>Vorsicht: <b>se dan los regalos</b> = sie geben <i>einander</i> die Geschenke (gegenseitig).</p>",
+      [
+          ty("El 24 de diciembre ___ ___ la Nochebuena.", "Am 24. Dezember wird Heiligabend gefeiert.", ["se celebra"], "la Nochebuena = Singular."),
+          ty("En Navidad ___ ___ (cantar) villancicos.", "An Weihnachten werden Weihnachtslieder gesungen.", ["se cantan"], "villancicos = Plural."),
+          ty("En España ___ ___ (comer) mucho turrón en Navidad.", "In Spanien isst man an Weihnachten viel Turrón.", ["se come"]),
+          ty("Es típico ___ bromas el 28 de diciembre.", "Es ist üblich, am 28. Dezember Streiche zu spielen.", ["hacer"], "es típico + Infinitiv."),
+          ty("Es ___ comer doce uvas a medianoche.", "Es ist Brauch, um Mitternacht zwölf Trauben zu essen.", ["costumbre"]),
+          ty("La fiesta es ___ 31 de diciembre.", "Die Feier ist am 31. Dezember.", ["el"], "Datum: el + Zahl + de + Monat, ohne en."),
+          ty("___ Nochevieja brindamos con cava.", "An Silvester stoßen wir mit Cava an.", ["en"], "Feste mit en, Datum mit el."),
+          od("Am sechsten Januar packen die Kinder die Geschenke aus.", "El seis de enero los niños abren los regalos."),
+          od("Zum Nachtisch isst man Dreikönigskuchen.", "De postre se come roscón de Reyes."),
+          od("Wie feiert man bei euch Weihnachten?", "¿Cómo se celebra la Navidad en vuestra casa?"),
       ])
 
 

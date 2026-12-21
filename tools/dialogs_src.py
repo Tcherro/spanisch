@@ -189,6 +189,21 @@ scene("pescado", "En el puesto de pescado", [37, 38, 39],
       "Rollenspiel am Fischstand auf dem Markt: Du bist die Verkäuferin, ich kaufe ein (¿A cuánto están?, Póngame, acabar de) und erzähle im Pretérito perfecto vom Wochenende.")
 
 
+scene("navidad", "Planes para Navidad", [44, 45],
+      "Eine Nachbarin fragt dich im Treppenhaus nach euren Plänen für die Feiertage.",
+      [
+          ("A", "¡Hola! ¿Qué hacéis en Navidad? ¿Os quedáis en Mallorca?", "Hallo! Was macht ihr an Weihnachten? Bleibt ihr auf Mallorca?"),
+          ("B", "Sí, este año nos quedamos en casa. Viene mi cuñado.", "Ja, dieses Jahr bleiben wir zu Hause. Mein Schwager kommt."),
+          ("A", "¡Qué bien! ¿Y qué cenáis en Nochebuena?", "Wie schön! Und was esst ihr an Heiligabend?"),
+          ("B", "Cenamos pavo y de postre comemos turrón.", "Wir essen Truthahn, und zum Nachtisch gibt es Turrón."),
+          ("A", "¿Los niños abren los regalos en Nochebuena o en Reyes?", "Packen die Kinder die Geschenke an Heiligabend oder am Dreikönigstag aus?"),
+          ("B", "En Nochebuena. Pero también queremos ver la cabalgata.", "An Heiligabend. Aber wir wollen auch den Umzug sehen."),
+          ("A", "Es muy bonita. ¿Y habéis comprado lotería?", "Der ist sehr schön. Und habt ihr Lotterielose gekauft?"),
+          ("B", "Sí, he comprado un décimo. ¡A ver si tenemos suerte!", "Ja, ich habe ein Zehntellos gekauft. Mal sehen, ob wir Glück haben!"),
+      ],
+      "Rollenspiel im Treppenhaus: Du bist meine Nachbarin und fragst mich nach Weihnachten, Silvester und Dreikönig (quedarse, es típico, es costumbre, Pretérito perfecto).")
+
+
 def main():
     out = Path(__file__).resolve().parent.parent / "data" / "dialogs.json"
     out.write_text(json.dumps({"scenes": D}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
